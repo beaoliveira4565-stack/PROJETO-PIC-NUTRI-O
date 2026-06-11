@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Aluno</title>
+
+    <link rel="stylesheet" href="css/dashboardaluno.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                <h2>Portal do Aluno</h2>
+            </div>
+
+            <nav class="menu">
+
+                <a href="dashboardaluno.html" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="informacoes.html">
+                    <i class="fa-solid fa-plus"></i>
+                    Criar Informações
+                </a>
+
+                <a href="historico.html">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Histórico
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-user"></i>
+                    Perfil
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-gear"></i>
+                    Configurações
+                </a>
+
+                <a href="login.html">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="content">
+
+            <!-- HEADER -->
+            <header>
+
+                <div class="header-logos">
+
+                    <img src="https://fcmsantacasasp.edu.br/vemprasanta/wp-content/themes/fcm-new/assets/imgs/logo.png"
+                        alt="Santa Casa">
+
+                </div>
+
+                <div class="perfil">
+
+                    <div>
+                        <h4>Carol</h4>
+                        <span>Aluno(a)</span>
+                    </div>
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                        alt="Usuário">
+
+                </div>
+
+            </header>
+
+            <!-- BOAS VINDAS -->
+            <section class="top-section">
+
+                <div class="welcome">
+
+                    <h2>Olá, Carol 👋</h2>
+
+                    <p>
+                        Bem-vindo(a) ao sistema de cadastro de alimentos.
+                    </p>
+
+                    <p>
+                        Aqui você poderá adicionar receitas,
+                        informações nutricionais e imagens dos alimentos,
+                        além de consultar tudo o que já foi cadastrado.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CARDS -->
+            <section class="cards-container">
+
+                <!-- CRIAR -->
+                <a href="informacoes.html" class="card-principal">
+
+                    <div class="icone-card">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+
+                    <h3>Criar Informações</h3>
+
+                    <p>
+                        Adicione novas receitas, componentes nutricionais
+                        e imagens dos alimentos.
+                    </p>
+
+                </a>
+
+                <!-- HISTÓRICO -->
+                <a href="historico.html" class="card-principal">
+
+                    <div class="icone-card">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+
+                    <h3>Histórico</h3>
+
+                    <p>
+                        Consulte todas as informações adicionadas
+                        anteriormente.
+                    </p>
+
+                </a>
+
+            </section>
+
+            <!-- RESUMO -->
+            <section class="resumo">
+
+                <div class="resumo-card">
+                    <h4>Receitas</h4>
+                    <span>0 cadastradas</span>
+                </div>
+
+                <div class="resumo-card">
+                    <h4>Informações Nutricionais</h4>
+                    <span>0 cadastradas</span>
+                </div>
+
+                <div class="resumo-card">
+                    <h4>Imagens</h4>
+                    <span>0 cadastradas</span>
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer>
+
+                © 2025 Faculdade de Ciências Médicas da Santa Casa de São Paulo.
+                <br>
+                Todos os direitos reservados.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

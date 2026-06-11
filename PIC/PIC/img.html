@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Imagem</title>
+
+    <link rel="stylesheet" href="css/img.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU -->
+        <aside class="sidebar">
+
+            <h2>Portal do Aluno</h2>
+
+            <nav class="menu">
+
+                <a href="dashboardaluno.html">Dashboard</a>
+
+                <a href="informacoes.html" class="active">
+                    Criar Informações
+                </a>
+
+                <a href="historico.html">
+                    Histórico
+                </a>
+
+                <a href="login.html">
+                    Sair
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="content">
+
+            <header>
+
+                <h1>Adicionar Imagem</h1>
+
+                <p>
+                    Envie imagens relacionadas aos alimentos cadastrados.
+                </p>
+
+            </header>
+
+            <form class="formulario">
+
+                <div class="campo">
+
+                    <label>Nome do Alimento</label>
+
+                    <input
+                        type="text"
+                        placeholder="Ex: Banana">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Selecionar Imagem</label>
+
+                    <input
+                        type="file"
+                        accept="image/*">
+
+                </div>
+
+                <div class="preview">
+
+                    <p>Pré-visualização da imagem</p>
+
+                    <div class="preview-box">
+
+                        <span>Imagem aparecerá aqui</span>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Descrição da Imagem</label>
+
+                    <textarea
+                        rows="5"
+                        placeholder="Descreva a imagem enviada"></textarea>
+
+                </div>
+
+                <button type="submit">
+
+                    Salvar Imagem
+
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

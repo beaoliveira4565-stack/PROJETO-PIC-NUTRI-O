@@ -1,0 +1,188 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    background:#fff;
+    border-right:1px solid #ddd;
+    padding:20px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#444;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:14px;
+    transition:.3s;
+    font-weight:500;
+}
+
+.menu a:hover{
+    background:#00843d;
+    color:white;
+}
+
+.menu .active{
+    background:#00843d;
+    color:white;
+}
+
+/* CONTEÚDO */
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:15px 25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.header-logos{
+    display:flex;
+    gap:25px;
+}
+
+.header-logos img{
+    height:45px;
+}
+
+.perfil{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.perfil img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+}
+
+.perfil span{
+    color:#777;
+    font-size:13px;
+}
+
+/* BOAS VINDAS */
+
+.top-section{
+    margin-top:35px;
+    margin-bottom:35px;
+}
+
+.welcome h2{
+    color:#00843d;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#666;
+    line-height:1.6;
+}
+
+/* CARDS */
+
+.cards-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.card-principal{
+    text-decoration:none;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    box-shadow:0 3px 8px rgba(0,0,0,.05);
+    transition:.3s;
+    color:#333;
+}
+
+.card-principal:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+    border-color:#00843d;
+}
+
+.icone-card{
+    width:70px;
+    height:70px;
+    background:#e7f7ee;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.card-principal h3{
+    color:#00843d;
+    margin-bottom:10px;
+}
+
+.card-principal p{
+    color:#666;
+    line-height:1.5;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    color:#888;
+    font-size:12px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+}

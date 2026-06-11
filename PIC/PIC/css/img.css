@@ -1,0 +1,168 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    background:white;
+    border-right:1px solid #ddd;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#00843d;
+    margin-bottom:30px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#444;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:12px;
+    transition:.3s;
+}
+
+.menu a:hover,
+.menu .active{
+    background:#00843d;
+    color:white;
+}
+
+/* CONTEÚDO */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+header{
+    margin-bottom:30px;
+}
+
+header h1{
+    color:#00843d;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#666;
+}
+
+/* FORMULÁRIO */
+
+.formulario{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:20px;
+}
+
+.campo label{
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#444;
+}
+
+.campo input,
+.campo textarea{
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding:12px;
+    font-size:14px;
+}
+
+.campo textarea{
+    resize:vertical;
+}
+
+/* PREVIEW */
+
+.preview{
+    margin-bottom:20px;
+}
+
+.preview p{
+    font-weight:bold;
+    margin-bottom:10px;
+    color:#444;
+}
+
+.preview-box{
+    height:250px;
+    border:2px dashed #00843d;
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#f8fffb;
+}
+
+.preview-box span{
+    color:#888;
+}
+
+/* BOTÃO */
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#00843d;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#006f33;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+}

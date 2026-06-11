@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações Nutricionais</title>
+
+    <link rel="stylesheet" href="css/nutricional.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU -->
+        <aside class="sidebar">
+
+            <h2>Portal do Aluno</h2>
+
+            <nav class="menu">
+
+                <a href="dashboardaluno.html">Dashboard</a>
+
+                <a href="informacoes.html" class="active">
+                    Criar Informações
+                </a>
+
+                <a href="historico.html">
+                    Histórico
+                </a>
+
+                <a href="login.html">
+                    Sair
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="content">
+
+            <header>
+
+                <h1>Componentes Nutricionais</h1>
+
+                <p>
+                    Cadastre as informações nutricionais de um alimento.
+                </p>
+
+            </header>
+
+            <form class="formulario">
+
+                <div class="campo">
+                    <label>Nome do Alimento</label>
+                    <input type="text" placeholder="Ex: Banana">
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+                        <label>Calorias (kcal)</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="campo">
+                        <label>Proteínas (g)</label>
+                        <input type="number">
+                    </div>
+
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+                        <label>Carboidratos (g)</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="campo">
+                        <label>Gorduras Totais (g)</label>
+                        <input type="number">
+                    </div>
+
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+                        <label>Fibras (g)</label>
+                        <input type="number">
+                    </div>
+
+                    <div class="campo">
+                        <label>Sódio (mg)</label>
+                        <input type="number">
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label>Vitaminas</label>
+                    <textarea rows="4"
+                        placeholder="Ex: Vitamina A, Vitamina C, Vitamina B6..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label>Minerais</label>
+                    <textarea rows="4"
+                        placeholder="Ex: Potássio, Ferro, Magnésio..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label>Observações</label>
+                    <textarea rows="5"
+                        placeholder="Informações adicionais sobre o alimento"></textarea>
+                </div>
+
+                <button type="submit">
+                    Salvar Informações Nutricionais
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
