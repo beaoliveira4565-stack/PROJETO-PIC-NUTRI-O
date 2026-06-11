@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Alimentação Saudável - Santa Casa & Sonda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================================================
+           Design Tokens (Paleta exata extraída da imagem do portal verde)
+           ========================================================================= */
+        :root {
+            --brand-green-dark: #1E5B35;   /* Verde escuro institucional do rodapé/botões */
+            --brand-green-mid: #2A7948;    /* Verde médio dos botões principais */
+            --brand-green-light: #E6F0EE;  /* Fundo sutil de destaque */
+            --bg-canvas: #F4F6F4;          /* Fundo suave esverdeado cinzento */
+            --white: #FFFFFF;
+            --text-main: #1C241E;          /* Texto principal quase preto */
+            --text-muted: #5A655E;         /* Texto secundário */
+            --border-color: #D1DCD6;
+            --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================================
+           Navegação Superior (Responsiva)
+           ========================================================================= */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logos {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-logos img {
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--brand-green-mid);
+            border-bottom: 2px solid var(--brand-green-mid);
+            padding-bottom: 4px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #F0F4F1;
+            border-radius: 30px;
+            padding: 6px 14px;
+            border: 1px solid transparent;
+            max-width: 260px;
+            width: 100%;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--brand-green-mid);
+            background: var(--white);
+        }
+
+        .search-input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            color: var(--brand-green-dark);
+            cursor: pointer;
+            padding-left: 6px;
+        }
+
+        /* =========================================================================
+           Seção Hero (Banner Principal)
+           ========================================================================= */
+        .hero-section {
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-tagline {
+            color: var(--brand-green-mid);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--brand-green-mid);
+            color: var(--brand-green-mid);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brand-green-light);
+        }
+
+        .hero-image-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0 0 100px 100px;
+        }
+
+        /* =========================================================================
+           Seção Acesso Rápido (Cards Interativos Centrais)
+           ========================================================================= */
+        .section-container {
+            padding: 60px 6%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .access-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .access-card:nth-child(2) { background-color: #E2ECE7; } /* Destaque sutil do card central */
+        .access-card:nth-child(3) { background-color: #EBF2EE; }
+
+        .card-icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(42, 121, 72, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--brand-green-mid);
+            margin-bottom: 20px;
+        }
+
+        .access-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+        .access-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; flex-grow: 1; }
+
+        .btn-arrow {
+            background: none;
+            border: none;
+            color: var(--brand-green-dark);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+        .btn-arrow:hover { gap: 10px; color: var(--brand-green-mid); }
+
+        /* =========================================================================
+           Seção Produtos em Destaque
+           ========================================================================= */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,0.04); }
+
+        .product-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .product-info p { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        
+        .product-actions { display: flex; gap: 12px; font-size: 11px; font-weight: 600; }
+        .action-link { text-decoration: none; color: var(--brand-green-mid); cursor: pointer; }
+        .action-link:hover { text-decoration: underline; }
+
+        /* =========================================================================
+           Rodapé Estruturado (Footer)
+           ========================================================================= */
+        .main-footer {
+            background-color: var(--brand-green-dark);
+            color: var(--white);
+            padding: 40px 6% 20px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .footer-nav a:hover { color: var(--white); text-decoration: underline; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .social-icons { display: flex; gap: 12px; }
+        .social-icon-btn {
+            width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none;
+        }
+
+        /* =========================================================================
+           Componente de Modal Inteligente (Para exibição dinâmica de dados)
+           ========================================================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000; opacity: 0; pointer-events: none; transition: var(--transition-smooth);
+            padding: 20px;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-container {
+            background: var(--white); border-radius: 16px; width: 100%; max-width: 600px;
+            max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transform: scale(0.95); transition: var(--transition-smooth);
+        }
+        .modal-overlay.active .modal-container { transform: scale(1); }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        .modal-body { padding: 24px; }
+        .close-modal-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
+
+        /* Estilos Internos do Modal */
+        .nutri-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+        .nutri-table th, .nutri-table td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; }
+        .nutri-table th { background: #F0F4F1; }
+        .recipe-box { background: var(--brand-green-light); padding: 16px; border-radius: 8px; margin-top: 16px; border-left: 4px solid var(--brand-green-mid); }
+        
+        /* Simulação do Mapa de São Paulo */
+        .map-mockup {
+            background: #E4EFE9; border: 2px dashed var(--brand-green-mid);
+            border-radius: 12px; padding: 30px; text-align: center; margin-top: 12px;
+        }
+        .map-pin-item { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; text-align: left; }
+
+        /* Responsividade Extrema */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links { width: 100%; justify-content: center; }
+            .search-container { max-width: 100%; }
+            .hero-section { text-align: center; padding: 40px 4%; }
+            .hero-buttons { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logos">
+            <div style="font-weight: 700; color: var(--brand-green-dark); display: flex; align-items: center; gap: 6px;">
+                <i class="fa-solid fa-square-plus" style="font-size: 24px;"></i> SANTA CASA | <span style="color:#E07A5F">Sonda</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('inicio')">Início</a></li>
+            <li><a onclick="openSectionModal('todosAlimentos')">Alimentos</a></li>
+            <li><a onclick="openSectionModal('todasReceitas')">Receitas</a></li>
+            <li><a onclick="openAboutModal()">Sobre</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar fruta, verdura..." onkeypress="handleSearchKeyPress(event)">
+            <button class="search-btn" onclick="executeSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="inicio">
+        <div class="hero-content">
+            <p class="hero-tagline">Bem-vindo ao portal de alimentação saudável</p>
+            <h1 class="hero-title">Descubra alimentos frescos e receitas deliciosas</h1>
+            <div class="hero-buttons">
+                <button class="btn btn-outline" onclick="openSectionModal('todosAlimentos')"><i class="fa-solid fa-apple-whole"></i> Ver Alimentos</button>
+                <button class="btn btn-outline" onclick="openSectionModal('todasReceitas')"><i class="fa-solid fa-utensils"></i> Ver Receitas</button>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80" alt="Alimentos Frescos Sonda">
+        </div>
+    </header>
+
+    <section class="section-container">
+        <h2 class="section-title">Acesse o que você precisa</h2>
+        <p class="section-subtitle">Confira as divisões destacadas abaixo!</p>
+        
+        <div class="access-grid">
+            <div class="access-card">
+                <div class="card-icon-circle"><i class="fa-solid fa-circle-info"></i></div>
+                <h3>Sobre o Mercado</h3>
+                <p>Conheça nossa história, valores e compromisso com a qualidade dos produtos.</p>
+                <button class="btn-arrow" onclick="openInfoModal('sobreMercado')">Ver mais <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="access-card">
+                <div class="card-icon-circle"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3>Nossa Localização</h3>
+                <p>Encontre-nos facilmente! Veja nossos pontos de venda no mapa.</p>
+                <button class="btn-arrow" onclick="openInfoModal('localizacao')">Ver mais <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="access-card">
+                <div class="card-icon-circle"><i class="fa-solid fa-clock"></i></div>
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sábado: 7h às 22h, Domingos e Feriados: 8h às 18h.</p>
+                <button class="btn-arrow" onclick="openInfoModal('horarios')">Ver mais <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" style="background-color: #F9FAF9;">
+        <h2 class="section-title">Produtos em Destaque</h2>
+        <p class="section-subtitle">Confira os produtos mais vendidos do mercado!</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <img class="product-img" src="banana.jpg" alt="Banana">
+                <div class="product-info">
+                    <h4>Banana</h4>
+                    <p>Fonte de energia e potássio, ideal para o dia a dia.</p>
+                    <div class="product-actions">
+                        <span class="action-link" onclick="openProductDetail('banana')">Ver alimento</span>
+                        <span class="action-link" onclick="openProductDetail('banana')">Informações nutricionais</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img class="product-img" src="alface.jpg" alt="Alface">
+                <div class="product-info">
+                    <h4>Alface</h4>
+                    <p>Fresquinha e crocante, perfeita para suas saladas.</p>
+                    <div class="product-actions">
+                        <span class="action-link" onclick="openProductDetail('alface')">Ver alimento</span>
+                        <span class="action-link" onclick="openProductDetail('alface')">Informações nutricionais</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img class="product-img" src="tomate.jpg" alt="Tomate">
+                <div class="product-info">
+                    <h4>Tomate</h4>
+                    <p>Vermelho e suculento, rico em licopeno e vitaminas.</p>
+                    <div class="product-actions">
+                        <span class="action-link" onclick="openProductDetail('tomate')">Ver alimento</span>
+                        <span class="action-link" onclick="openProductDetail('tomate')">Informações nutricionais</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img class="product-img" src="cenoura.jpg" alt="Cenoura">
+                <div class="product-info">
+                    <h4>Cenoura</h4>
+                    <p>Rica em betacaroteno, ótima para a saúde dos olhos.</p>
+                    <div class="product-actions">
+                        <span class="action-link" onclick="openProductDetail('cenoura')">Ver alimento</span>
+                        <span class="action-link" onclick="openProductDetail('cenoura')">Informações nutricionais</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-nav">
+            <a onclick="openSectionModal('todosAlimentos')">Alimentos</a>
+            <a onclick="openSectionModal('todasReceitas')">Receitas</a>
+            <a onclick="openAboutModal()">Sobre</a>
+        </div>
+        <div class="footer-bottom">
+            <span>Todos os Direitos Reservados &copy; 2026</span>
+            <div class="social-icons">
+                <a class="social-icon-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                <a class="social-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+                <a class="social-icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <span></span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="globalModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Título do Painel</h3>
+                <button class="close-modal-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Banco de dados em memória para a simulação nativa
+        const dataStore = {
+            banana: {
+                nome: "Banana",
+                tabela: `
+                    <table class="nutri-table">
+                        <tr><th>Componente (100g)</th><th>Quantidade</th></tr>
+                        <tr><td>Calorias</td><td>89 kcal</td></tr>
+                        <tr><td>Potássio</td><td>358 mg</td></tr>
+                        <tr><td>Carboidratos</td><td>23g</td></tr>
+                        <tr><td>Fibras</td><td>2,6g</td></tr>
+                    </table>`,
+                receita: "<strong>Smoothie Energético:</strong> Bata 1 banana congelada, 200ml de leite desnatado ou vegetal e 1 colher de sopa de aveia em flocos. Ideal para o café da manhã."
+            },
+            alface: {
+                nome: "Alface",
+                tabela: `
+                    <table class="nutri-table">
+                        <tr><th>Componente (100g)</th><th>Quantidade</th></tr>
+                        <tr><td>Calorias</td><td>15 kcal</td></tr>
+                        <tr><td>Vitamina A</td><td>130 mcg</td></tr>
+                        <tr><td>Fibras</td><td>1,3g</td></tr>
+                    </table>`,
+                receita: "<strong>Salada Verão:</strong> Rasgue folhas de alface, adicione tomates cereja cortados ao meio, cubos de queijo branco e tempere com limão, azeite extra virgem e uma pitada de sal."
+            },
+            tomate: {
+                nome: "Tomate",
+                tabela: `
+                    <table class="nutri-table">
+                        <tr><th>Componente (100g)</th><th>Quantidade</th></tr>
+                        <tr><td>Calorias</td><td>18 kcal</td></tr>
+                        <tr><td>Licopeno</td><td>2573 mcg</td></tr>
+                        <tr><td>Vitamina C</td><td>14 mg</td></tr>
+                    </table>`,
+                receita: "<strong>Molho Rústico Saudável:</strong> Pique 4 tomates maduros, refogue com alho e cebola no azeite. Deixe apurar em fogo baixo até derreter. Adicione manjericão fresco ao final."
+            },
+            cenoura: {
+                nome: "Cenoura",
+                tabela: `
+                    <table class="nutri-table">
+                        <tr><th>Componente (100g)</th><th>Quantidade</th></tr>
+                        <tr><td>Calorias</td><td>41 kcal</td></tr>
+                        <tr><td>Betacaroteno</td><td>8285 mcg</td></tr>
+                        <tr><td>Carboidratos</td><td>10g</td></tr>
+                    </table>`,
+                receita: "<strong>Snacks Palito Assados:</strong> Corte as cenouras em palitos, tempere com páprica doce, um fio de azeite e alecrim. Leve ao forno ou airfryer por 15 minutos até dourar."
+            }
+        };
+
+        function showModal(title, htmlContent) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerHTML = htmlContent;
+            document.getElementById('globalModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('globalModal').classList.remove('active');
+        }
+
+        function closeModalOnOverlay(e) {
+            if (e.target.id === 'globalModal') closeModal();
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- SISTEMA DE TRATAMENTO DE ACESSOS RÁPIDOS ---
+        function openInfoModal(type) {
+            if (type === 'sobreMercado') {
+                showModal("Sobre o Mercado Sonda", `
+                    <p style="margin-bottom:12px;"><strong>História:</strong> O Supermercados Sonda iniciou sua trajetória focando na proximidade com as famílias brasileiras, expandindo-se como referência de hortifrúti fresco e qualidade incomparável.</p>
+                    <p style="margin-bottom:12px;"><strong>Valores:</strong> Integridade, transparência, foco no cliente e valorização do produtor local rural.</p>
+                    <p><strong>Compromisso com a Qualidade:</strong> Todos os alimentos expostos em nossas gôndolas passam por uma rigorosa curadoria técnica para garantir frescor da fazenda até a sua mesa.</p>
+                `);
+            } else if (type === 'localizacao') {
+                showModal("Nossa Localização em São Paulo", `
+                    <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Pontos de distribuição integrados e lojas Sonda na capital:</p>
+                    <div class="map-mockup">
+                        <i class="fa-solid fa-map-location-dot" style="font-size:32px; color:var(--brand-green-mid); margin-bottom:10px;"></i>
+                        <div class="map-pin-item"><i class="fa-solid fa-location-pin" style="color:red"></i> <strong>Sonda Água Branca:</strong> Av. Francisco Matarazzo, 892</div>
+                        <div class="map-pin-item"><i class="fa-solid fa-location-pin" style="color:red"></i> <strong>Sonda Itaberaba:</strong> Av. Itaberaba, 1824</div>
+                        <div class="map-pin-item"><i class="fa-solid fa-location-pin" style="color:red"></i> <strong>Sonda Maria Cândida:</strong> Rua Maria Cândida, 1511</div>
+                    </div>
+                `);
+            } else if (type === 'horarios') {
+                showModal("Horários de Funcionamento", `
+                    <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+                        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:6px;">
+                            <span>Segunda a Sábado</span><strong>07:00h às 22:00h</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>Domingos e Feriados</span><strong>08:00h às 18:00h</strong>
+                        </div>
+                    </div>
+                `);
+            }
+        }
+
+        // --- EXIBIÇÃO DE PRODUTOS INDIVIDUAIS ---
+        function openProductDetail(key) {
+            const prod = dataStore[key];
+            showModal(`Detalhes do Alimento: ${prod.nome}`, `
+                <h4>Informação Nutricional</h4>
+                ${prod.tabela}
+                <div class="recipe-box">
+                    <h5 style="margin-bottom:4px; font-size:14px;"><i class="fa-solid fa-mitten"></i> Sugestão de Receita Saudável</h5>
+                    <p style="font-size:13px; line-height:1.4;">${prod.receita}</p>
+                </div>
+            `);
+        }
+
+        // --- ABAS E BOTÕES DO HEADER / FOOTER ---
+        function openSectionModal(action) {
+            if (action === 'todosAlimentos') {
+                showModal("Divisão de Alimentos - Hortifrúti", `
+                    <p style="margin-bottom:16px; font-size:13px; color:var(--text-muted)">Clique em qualquer item para ver sua tabela nutricional e receitas exclusivas:</p>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <button class="btn btn-outline" style="justify-content:center;" onclick="openProductDetail('banana')">🍌 Banana (Fruta)</button>
+                        <button class="btn btn-outline" style="justify-content:center;" onclick="openProductDetail('alface')">🥬 Alface (Verdura)</button>
+                        <button class="btn btn-outline" style="justify-content:center;" onclick="openProductDetail('tomate')">🍅 Tomate (Legume)</button>
+                        <button class="btn btn-outline" style="justify-content:center;" onclick="openProductDetail('cenoura')">🥕 Cenoura (Raiz)</button>
+                    </div>
+                `);
+            } else if (action === 'todasReceitas') {
+                showModal("Livro Digital de Receitas Saudáveis", `
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div style="background:#F9FAF9; padding:12px; border-radius:8px;">${dataStore.banana.receita}</div>
+                        <div style="background:#F9FAF9; padding:12px; border-radius:8px;">${dataStore.alface.receita}</div>
+                        <div style="background:#F9FAF9; padding:12px; border-radius:8px;">${dataStore.tomate.receita}</div>
+                        <div style="background:#F9FAF9; padding:12px; border-radius:8px;">${dataStore.cenoura.receita}</div>
+                    </div>
+                `);
+            }
+        }
+
+        function openAboutModal() {
+            showModal("Sobre o Aplicativo de Nutrição", `
+                <p style="margin-bottom:12px; line-height:1.5;">Este aplicativo de nutrição foi desenvolvido pelas alunas da <strong>Faculdade de Ciências Médicas da Santa Casa de São Paulo</strong> do curso de <strong>Análise e Desenvolvimento de Sistemas</strong>.</p>
+                <p style="margin-bottom:16px; font-weight:500; color:var(--brand-green-dark);"><i class="fa-solid fa-code"></i> Desenvolvedoras: Beatriz Feitosa, Caroline Dias e Jessica Boa Morte.</p>
+                <p style="border-top:1px solid var(--border-color); padding-top:12px;">Trata-se de um projeto em conjunto com o curso de Nutrição da faculdade, no qual busca informar sobre os alimentos e seus benefícios, como também receitas saudáveis, promovendo uma alimentação saudável de forma prática e intuitiva.</p>
+            `);
+        }
+
+        // --- SISTEMA INTEGRAÇÃO DE BUSCA (MOTOR REAL) ---
+        function handleSearchKeyPress(e) {
+            if (e.key === 'Enter') executeSearch();
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) return alert("Por favor, digite um termo para busca.");
+
+            // Sistema de busca inteligente por palavras-chave ou categorias
+            if (query.includes('banana') || query === 'fruta') {
+                openProductDetail('banana');
+            } else if (query.includes('alface') || query === 'verdura') {
+                openProductDetail('alface');
+            } else if (query.includes('tomate') || query === 'legume') {
+                openProductDetail('tomate');
+            } else if (query.includes('cenoura') || query === 'raiz' || query === 'raízes') {
+                openProductDetail('cenoura');
+            } else {
+                alert(`Nenhum registro para "${query}". Tente buscar por: banana, alface, tomate ou cenoura.`);
+            }
+        }
+    </script>
+</body>
+</html>

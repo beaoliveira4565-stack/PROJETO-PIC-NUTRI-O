@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Fornecedor - Santa Casa & Sonda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================================================
+           Design System & Tokens (Fidelidade exata aos tons da imagem)
+           ========================================================================= */
+        :root {
+            --bg-canvas: #F4F6F8;        /* Cinza claro de fundo */
+            --white: #FFFFFF;
+            --text-main: #1F2937;        /* Títulos */
+            --text-muted: #6B7280;       /* Descrições secundárias */
+            --brand-green: #006A38;      /* Verde Sonda dos botões */
+            --brand-green-hover: #00542C;
+            --brand-green-light: #E6F0EE;/* Destaque do menu ativo */
+            --border-color: #E5E7EB;     /* Divisores sutis */
+            --overlay-color: rgba(0, 0, 0, 0.4);
+            --danger: #DC2626;
+            --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* =========================================================================
+           Layout Estrutural (Header + Sidebar + Viewport)
+           ========================================================================= */
+        .app-header {
+            height: 75px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .brand-badge {
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .profile-image {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .app-container {
+            display: flex;
+            padding-top: 75px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: var(--white);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .menu-item-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-item-btn:hover { background-color: #F9FAFB; color: var(--text-main); }
+        .menu-item-btn.active { background-color: var(--brand-green-light); color: var(--brand-green); font-weight: 600; }
+        .menu-icon { margin-right: 14px; font-size: 16px; width: 20px; text-align: center; }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 32px 40px;
+            overflow-y: auto;
+        }
+
+        .workspace-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 45px 50px;
+            min-height: calc(100vh - 145px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .welcome-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+        .welcome-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 35px; }
+
+        /* =========================================================================
+           Componentes e UI Elements do Painel
+           ========================================================================= */
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        
+        .action-card {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .card-icon-wrapper { height: 75px; margin-bottom: 20px; display: flex; align-items: center; }
+        .card-icon-wrapper img { max-height: 100%; object-fit: contain; }
+        .action-card-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; min-height: 44px; }
+        .action-card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; flex-grow: 1; }
+
+        /* Tabelas Dinâmicas de Gestão */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th { background-color: #F9FAFB; font-weight: 600; color: var(--text-main); }
+        .btn-table-action { background: none; border: none; cursor: pointer; padding: 4px 8px; font-size: 14px; }
+        .btn-edit { color: var(--brand-green); }
+        .btn-delete { color: var(--danger); }
+
+        /* Caixa de inserção inline */
+        .form-box-inline {
+            background: #F9FAFB; border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 24px; margin-bottom: 24px;
+        }
+
+        .btn-prime {
+            background-color: var(--brand-green); color: var(--white); border: none;
+            border-radius: 8px; padding: 10px 22px; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: var(--transition-smooth);
+        }
+        .btn-prime:hover { background-color: var(--brand-green-hover); }
+        
+        /* Layout de Grade para o Painel de Centros Logísticos */
+        .geo-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        /* =========================================================================
+           Componente Modal Dinâmico
+           ========================================================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--overlay-color); backdrop-filter: blur(2px);
+            display: flex; align-items: center; justify-content: center; z-index: 1000;
+            opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            background-color: var(--white); border-radius: 16px; width: 100%;
+            max-width: 500px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            transform: scale(0.95); transition: transform 0.2s ease; overflow: hidden;
+        }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 12px; background-color: #F9FAFB; }
+        
+        .input-group { margin-bottom: 16px; }
+        .input-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+        .input-field { width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; outline: none; }
+        .input-field:focus { border-color: var(--brand-green); box-shadow: 0 0 0 3px rgba(0, 106, 56, 0.1); }
+        .btn-secondary { background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 18px; font-size: 13px; cursor: pointer; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="brand-area">
+            <div class="brand-badge">
+                <span style="color: var(--brand-green)"><i class="fa-solid fa-square-plus"></i> SANTA CASA</span>
+                <span style="color: var(--text-muted)">|</span>
+                <span style="color: #E07A5F">Sonda</span>
+            </div>
+        </div>
+        <div class="user-profile">
+            <span class="profile-name">Beatrice Feitosa</span>
+            <img class="profile-image" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar">
+            <i class="fa-solid fa-chevron-down" style="font-size: 11px; color: var(--text-muted);"></i>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><button class="menu-item-btn active" id="menu-perfil" onclick="switchView('perfil')"><i class="fa-regular fa-user menu-icon"></i>Perfil</button></li>
+                    <li><button class="menu-item-btn" id="menu-fornecedor" onclick="switchView('fornecedor')"><i class="fa-solid fa-handshake menu-icon"></i>Fornecedor</button></li>
+                    <li><button class="menu-item-btn" id="menu-local" onclick="switchView('local')"><i class="fa-solid fa-location-dot menu-icon"></i>Local</button></li>
+                    <li><button class="menu-item-btn" id="menu-mercado" onclick="switchView('mercado')"><i class="fa-solid fa-shop menu-icon"></i>Mercado</button></li>
+                    <li><button class="menu-item-btn" id="menu-relatorios" onclick="switchView('relatorios')"><i class="fa-regular fa-file-lines menu-icon"></i>Relatórios</button></li>
+                    <li><button class="menu-item-btn" id="menu-configuracoes" onclick="switchView('configuracoes')"><i class="fa-solid fa-gear menu-icon"></i>Configurações</button></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainViewport">
+            </main>
+    </div>
+
+    <div class="modal-overlay" id="globalModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Adicionar Informações</h3>
+                <button style="background:none; border:none; cursor:pointer; font-size:16px;" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="modalForm" onsubmit="handleModalSubmit(event)">
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-prime">Confirmar e Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Store Global (Persistência em memória viva da aplicação)
+        let appData = {
+            fornecedores: [
+                { id: 1, nome: "Agrovale Alimentos", cnpj: "12.345.678/0001-90", segmento: "Hortifrúti" },
+                { id: 2, nome: "Laticínios Sul-Minas", cnpj: "98.765.432/0001-10", segmento: "Laticínios" }
+            ],
+            locais: [
+                { id: 1, cep: "05422-001", logradouro: "Av. Rebouças, 2400", Hub: "CD São Paulo Centro" },
+                { id: 2, cep: "13060-002", logradouro: "Rua Regente Feijó, 45", Hub: "CD Campinas Interior" }
+            ],
+            auditorias: [
+                { id: 1, gondola: "Corredor 4 - Matinais", preco: "R$ 14,90", setor: "Mercearia" }
+            ],
+            seguranca: { token: "sd_live_9a8f7b6c5e4d3c2b1a", permissao: "Admin Master" }
+        };
+
+        let currentModalContext = "";
+        let currentEditingId = null;
+
+        // Dicionário Transacional de Telas (Views)
+        const views = {
+            perfil: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Olá, Beatrice Feitosa 👋</h1>
+                    <p class="welcome-subtitle">Adicione as informações abaixo</p>
+                    <div class="cards-grid">
+                        <div class="action-card">
+                            <div class="card-icon-wrapper"><img src="https://cdn-icons-png.flaticon.com/512/2315/2315132.png" alt="Fazenda"></div>
+                            <h3 class="action-card-title">Adicionar informações sobre o fornecedor</h3>
+                            <p class="action-card-desc">Cadastre dados gerais e informações principais do fornecedor.</p>
+                            <button class="btn-prime" onclick="openModal('addFornecedor')">Adicionar</button>
+                        </div>
+                        <div class="action-card">
+                            <div class="card-icon-wrapper"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Mapa"></div>
+                            <h3 class="action-card-title">Adicionar local do fornecedor</h3>
+                            <p class="action-card-desc">Informe endereço, localização e dados de funcionamento.</p>
+                            <button class="btn-prime" onclick="openModal('addLocal')">Adicionar</button>
+                        </div>
+                        <div class="action-card">
+                            <div class="card-icon-wrapper"><img src="https://cdn-icons-png.flaticon.com/512/3081/3081918.png" alt="Mercado"></div>
+                            <h3 class="action-card-title">Adicionar informações sobre o mercado</h3>
+                            <p class="action-card-desc">Preencha dados relacionados ao segmento e atuação.</p>
+                            <button class="btn-prime" onclick="openModal('addMercado')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+            `,
+            fornecedor: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Área do painel de Fornecedor</h1>
+                    <p class="welcome-subtitle">Visualize, gerencie e edite os dados estruturais das suas empresas parceiras.</p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Empresa Parceira</th>
+                                <th>CNPJ</th>
+                                <th>Segmento</th>
+                                <th style="text-align:right;">Ações de Edição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appData.fornecedores.map(f => `
+                                <tr>
+                                    <td><strong>${f.nome}</strong></td>
+                                    <td>${f.cnpj}</td>
+                                    <td>${f.segmento}</td>
+                                    <td style="text-align:right;">
+                                        <button class="btn-table-action btn-edit" onclick="openModal('editFornecedor', ${f.id})"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
+                                        <button class="btn-table-action btn-delete" onclick="deleteItem('fornecedores', ${f.id}, 'fornecedor')"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            local: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Painel de controle geográfico de centros logísticos</h1>
+                    <p class="welcome-subtitle">Mapeamento estrutural de endereços e hubs de distribuição integrados à malha de abastecimento Sonda.</p>
+                    
+                    <div class="geo-grid">
+                        <div style="background:#F9FAFB; padding:20px; border-radius:12px; border:1px solid var(--border-color);">
+                            <h4 style="font-size:14px; margin-bottom:12px;"><i class="fa-solid fa-map-pin" style="color:var(--brand-green);"></i> Resumo de Cobertura</h4>
+                            <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">Atualmente existem <strong>${appData.locais.length} zonas estratégicas</strong> operacionais ativas para recebimento e triagem.</p>
+                        </div>
+                        
+                        <div>
+                            <table class="data-table" style="margin-top:0;">
+                                <thead>
+                                    <tr>
+                                        <th>CEP</th>
+                                        <th>Logradouro / Número</th>
+                                        <th>Hub Logístico</th>
+                                        <th style="text-align:right;">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${appData.locais.map(l => `
+                                        <tr>
+                                            <td><code style="background:#F3F4F6; padding:2px 6px; border-radius:4px;">${l.cep}</code></td>
+                                            <td>${l.logradouro}</td>
+                                            <td><strong>${l.Hub}</strong></td>
+                                            <td style="text-align:right;">
+                                                <button class="btn-table-action btn-delete" onclick="deleteItem('locais', ${l.id}, 'local')"><i class="fa-solid fa-circle-minus"></i></button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `,
+            mercado: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Área do painel de Mercado</h1>
+                    <p class="welcome-subtitle">Análise de auditoria de gôndolas, precificação e setores ativos no Sonda.</p>
+                    
+                    <div class="form-box-inline">
+                        <h3 style="margin-bottom:16px; font-size:15px;"><i class="fa-solid fa-circle-plus" style="color:var(--brand-green)"></i> Adicionar Nova Auditoria de Gôndola</h3>
+                        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                            <input type="text" id="m_gondola" class="input-field" style="width:250px;" placeholder="Gôndola / Identificação">
+                            <input type="text" id="m_preco" class="input-field" style="width:150px;" placeholder="Preço Verificado (R$)">
+                            <input type="text" id="m_setor" class="input-field" style="width:200px;" placeholder="Setor Ativo">
+                            <button class="btn-prime" onclick="addAuditoriaInline()">Adicionar Registro</button>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Gôndola / Localização</th>
+                                <th>Precificação</th>
+                                <th>Setor Ativo no Sonda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appData.auditorias.map(a => `
+                                <tr>
+                                    <td>${a.gondola}</td>
+                                    <td style="color: var(--brand-green); font-weight:600;">${a.preco}</td>
+                                    <td><span style="background:#F3F4F6; padding:4px 8px; border-radius:6px; font-size:12px;">${a.setor}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            relatorios: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Área do painel de Relatórios & Analytics</h1>
+                    <p class="welcome-subtitle">Exportação de relatórios consolidados em formato PDF e planilhas BI.</p>
+                    
+                    <div style="border: 2px dashed var(--border-color); border-radius:12px; padding:60px 20px; text-align:center; background:#FBFBFC; margin-top:20px;">
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 40px; color: var(--text-muted); margin-bottom:16px;"></i>
+                        <h3 style="font-size:16px; margin-bottom:8px;">Enviar base de dados para consolidação</h3>
+                        <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Arraste planilhas .xlsx ou clique no botão abaixo para selecionar arquivos corporativos.</p>
+                        <input type="file" id="file_upload" style="display:none" onchange="simulateUpload()">
+                        <button class="btn-prime" onclick="document.getElementById('file_upload').click()"><i class="fa-solid fa-file-import"></i> Enviar Arquivos</button>
+                    </div>
+                </div>
+            `,
+            configuracoes: () => `
+                <div class="workspace-card">
+                    <h1 class="welcome-title">Área do painel de Configurações do Sistema</h1>
+                    <p class="welcome-subtitle">Ajustes de segurança da conta, tokens de API e permissões de acesso.</p>
+                    
+                    <div style="margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px;">
+                            <div>
+                                <h4 style="font-size:14px; margin-bottom:4px;">Chave Token de Integração API</h4>
+                                <code style="background:#F3F4F6; padding:4px 8px; border-radius:4px; font-size:12px;">${appData.seguranca.token}</code>
+                            </div>
+                            <button class="btn-secondary" onclick="generateNewToken()"><i class="fa-solid fa-arrows-rotate"></i> Gerar Atualização</button>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px;">
+                            <div>
+                                <h4 style="font-size:14px; margin-bottom:4px;">Nível de Acesso Operacional</h4>
+                                <p style="font-size:13px; color:var(--text-muted)">Nível Atual: <strong>${appData.seguranca.permissao}</strong></p>
+                            </div>
+                            <button class="btn-secondary" onclick="updatePermissions()"><i class="fa-solid fa-user-shield"></i> Atualizar Permissões</button>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // --- MANIPULAÇÃO DA NAVEGAÇÃO SPA ---
+        function switchView(viewKey) {
+            document.querySelectorAll('.menu-item-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`menu-${viewKey}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            document.getElementById('mainViewport').innerHTML = views[viewKey]();
+        }
+
+        // --- SISTEMA INTERATIVO DE CAIXAS FLUTUANTES (MODAL) ---
+        function openModal(action, id = null) {
+            const modal = document.getElementById('globalModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            currentModalContext = action;
+            currentEditingId = id;
+
+            if (action === 'addFornecedor') {
+                title.innerText = "Inserir Dados do Fornecedor";
+                body.innerHTML = `
+                    <div class="input-group"><label class="input-label">Nome da Empresa</label><input type="text" id="f_nome" class="input-field" required placeholder="Ex: Distribuidora Central"></div>
+                    <div class="input-group"><label class="input-label">CNPJ</label><input type="text" id="f_cnpj" class="input-field" required placeholder="00.000.000/0001-00"></div>
+                    <div class="input-group"><label class="input-label">Segmento</label><input type="text" id="f_seg" class="input-field" required placeholder="Ex: Hortifrúti"></div>`;
+            } else if (action === 'addLocal') {
+                title.innerText = "Adicionar Local do Fornecedor";
+                body.innerHTML = `
+                    <div class="input-group"><label class="input-label">CEP</label><input type="text" id="l_cep" class="input-field" required placeholder="00000-000"></div>
+                    <div class="input-group"><label class="input-label">Logradouro / Número do Fornecedor</label><input type="text" id="l_logradouro" class="input-field" required placeholder="Ex: Av. dos Estados, 4500"></div>
+                    <div class="input-group"><label class="input-label">Identificação do Centro Logístico (Hub)</label><input type="text" id="l_hub" class="input-field" required placeholder="Ex: CD Sonda Leste"></div>`;
+            } else if (action === 'addMercado') {
+                title.innerText = "Adicionar Auditoria de Mercado";
+                body.innerHTML = `
+                    <div class="input-group"><label class="input-label">Gôndola / Identificação</label><input type="text" id="fm_gondola" class="input-field" required placeholder="Ex: Corredor 2 - Bebidas"></div>
+                    <div class="input-group"><label class="input-label">Preço Verificado</label><input type="text" id="fm_preco" class="input-field" required placeholder="Ex: 8,90"></div>
+                    <div class="input-group"><label class="input-label">Setor Ativo</label><input type="text" id="fm_setor" class="input-field" required placeholder="Ex: Bebidas"></div>`;
+            } else if (action === 'editFornecedor') {
+                title.innerText = "Editar Empresa Parceira";
+                const item = appData.fornecedores.find(f => f.id === id);
+                body.innerHTML = `
+                    <div class="input-group"><label class="input-label">Nome da Empresa</label><input type="text" id="f_nome" class="input-field" value="${item.nome}" required></div>
+                    <div class="input-group"><label class="input-label">CNPJ</label><input type="text" id="f_cnpj" class="input-field" value="${item.cnpj}" required></div>
+                    <div class="input-group"><label class="input-label">Segmento</label><input type="text" id="f_seg" class="input-field" value="${item.segmento}" required></div>`;
+            }
+
+            modal.classList.add('active');
+            setTimeout(() => { document.querySelector('.input-field').focus(); }, 50);
+        }
+
+        function closeModal() {
+            document.getElementById('globalModal').classList.remove('active');
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+
+            if (currentModalContext === 'addFornecedor') {
+                appData.fornecedores.push({ id: Date.now(), nome: document.getElementById('f_nome').value, cnpj: document.getElementById('f_cnpj').value, segmento: document.getElementById('f_seg').value });
+                switchView('fornecedor');
+            } else if (currentModalContext === 'editFornecedor') {
+                let f = appData.fornecedores.find(item => item.id === currentEditingId);
+                f.nome = document.getElementById('f_nome').value; f.cnpj = document.getElementById('f_cnpj').value; f.segmento = document.getElementById('f_seg').value;
+                switchView('fornecedor');
+            } else if (currentModalContext === 'addLocal') {
+                appData.locais.push({ id: Date.now(), cep: document.getElementById('l_cep').value, logradouro: document.getElementById('l_logradouro').value, Hub: document.getElementById('l_hub').value });
+                switchView('local');
+            } else if (currentModalContext === 'addMercado') {
+                appData.auditorias.unshift({ id: Date.now(), gondola: document.getElementById('fm_gondola').value, preco: `R$ ${document.getElementById('fm_preco').value}`, setor: document.getElementById('fm_setor').value });
+                switchView('mercado');
+            }
+
+            closeModal();
+        }
+
+        // --- AÇÕES LOGICAMENTE MAPEADAS ---
+        function deleteItem(dataKey, id, redirectView) {
+            if(confirm("Deseja prosseguir com a exclusão definitiva deste registro?")) {
+                appData[dataKey] = appData[dataKey].filter(item => item.id !== id);
+                switchView(redirectView);
+            }
+        }
+
+        function addAuditoriaInline() {
+            const gondola = document.getElementById('m_gondola').value;
+            const preco = document.getElementById('m_preco').value;
+            const setor = document.getElementById('m_setor').value;
+            if(!gondola || !preco) return alert("Por favor, preencha os dados da auditoria.");
+            
+            appData.auditorias.unshift({ id: Date.now(), gondola, preco: `R$ ${preco}`, setor });
+            switchView('mercado');
+        }
+
+        function simulateUpload() {
+            alert("Arquivos enviados com sucesso para as rotas BI da Sonda Supermercados.");
+        }
+
+        function generateNewToken() {
+            appData.seguranca.token = "sd_live_" + Math.random().toString(36).substring(2, 15);
+            switchView('configuracoes');
+            alert("Nova chave de Token gerada com sucesso.");
+        }
+
+        function updatePermissions() {
+            appData.seguranca.permissao = "Gestor Avançado Sonda";
+            switchView('configuracoes');
+            alert("Permissões de acesso da conta atualizadas.");
+        }
+
+        // Inicialização automática
+        document.addEventListener("DOMContentLoaded", () => {
+            switchView('perfil');
+        });
+    </script>
+</body>
+</html>
